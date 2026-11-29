@@ -224,6 +224,7 @@ def registrar_veterinario():
 
     print("Veterinario registrado correctamente.")
 
+
 def registrar_propietario():
     print("\n--- REGISTRO DE PROPIETARIO ---")
 
@@ -234,13 +235,14 @@ def registrar_propietario():
             break
 
         print("Error: ingrese un nombre válido, sin números.")
-    
-        while True:
-            telefono = input("Ingrese el teléfono: ").strip()
-            if len(telefono) == 9 and telefono.isdigit():
-                break
 
-    print("Error: el teléfono debe contener exactamente 9 dígitos.")
+    while True:
+        telefono = input("Ingrese el teléfono: ").strip()
+
+        if len(telefono) == 9 and telefono.isdigit():
+            break
+
+        print("Error: el teléfono debe contener exactamente 9 dígitos.")
 
     nuevo_propietario = Propietario(nombre, telefono)
 
@@ -248,7 +250,6 @@ def registrar_propietario():
     guardar_datos()
 
     print("\n¡Propietario registrado correctamente!")
-
 
 def registrar_mascota():
     print("\n--- REGISTRO DE MASCOTA ---")
